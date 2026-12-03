@@ -13,9 +13,9 @@ import io
 import json
 import os
 import struct
+import subprocess
 import sys
 import time
-import urllib.request
 import zipfile
 
 KEY = os.environ.get("ABUSE_CH_KEY", "").strip()
@@ -25,21 +25,18 @@ JANELA_NOVOS = dt.timedelta(days=30)
 
 
 def baixar(url_modelo, arquivo, destino):
+    """Baixa com o curl: retoma de onde parou se a conexão cair (o abuse.ch conta downloads parciais no limite do dia)."""
     url = url_modelo.format(k=KEY, f=arquivo)
-    req = urllib.request.Request(url, headers={"User-Agent": "CataCarnica-listas/1"})
-    for tentativa in range(3):
-        try:
-            with urllib.request.urlopen(req, timeout=900) as r, open(destino, "wb") as f:
-                while True:
-                    bloco = r.read(1 << 20)
-                    if not bloco:
-                        break
-                    f.write(bloco)
+    for tentativa in range(6):
+        r = subprocess.run(["curl", "-fsS", "-L", "--http1.1", "-A", "CataCarnica-listas/1", "--connect-timeout", "30",
+                            "--max-time", "1200", "-C", "-", "-o", destino, url], capture_output=True, text=True)
+        if r.returncode == 0:
             return destino
-        except Exception as e:  # noqa: BLE001
-            msg = str(e).replace(KEY, "****") if KEY else str(e)
-            print(f"falha ao baixar {arquivo} (tentativa {tentativa + 1}): {msg}", file=sys.stderr)
-            time.sleep(10 * (tentativa + 1))
+        msg = (r.stderr or "").replace(KEY, "****") if KEY else r.stderr
+        print(f"falha ao baixar {arquivo} (tentativa {tentativa + 1}, código {r.returncode}): {msg.strip()}", file=sys.stderr)
+        if r.returncode == 22 and os.path.exists(destino) and "416" not in (r.stderr or ""):
+            os.remove(destino)  # erro HTTP: recomeça do zero
+        time.sleep(15 * (tentativa + 1))
     raise SystemExit(f"não deu para baixar {arquivo}")
 
 
