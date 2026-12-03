@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '17 5 * * *'   # todo dia, 02h17 de Brasília
   workflow_dispatch:
+    inputs:
+      completa:
+        description: Baixar a lista completa do MalwareBazaar
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -14,10 +19,15 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: Lista de ontem
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download listas -p listas.zip -D anterior || echo "sem lista anterior"
       - name: Montar listas
-        run: python3 listas/montar.py saida
+        run: python3 listas/montar.py saida anterior/listas.zip
         env:
           ABUSE_CH_KEY: ${{ secrets.ABUSE_CH_KEY }}
+          FORCAR_COMPLETA: ${{ inputs.completa && '1' || '0' }}
       - name: Publicar
         env:
           GH_TOKEN: ${{ github.token }}
