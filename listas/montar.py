@@ -3,7 +3,7 @@
 Gera, na pasta de saída:
   listas.zip     -> mb-sha256.ccb, tf-sha256.ccb, tf-servidores.txt, mb-certificados.txt, manifesto.json
   novidades.zip  -> mb-novos.txt, tf-novos.txt (últimos 30 dias), tf-servidores.txt, mb-certificados.txt, manifesto.json
-  manifesto.json
+  manifesto.json (também leva o driver NVIDIA mais novo e os servidores da Valve em São Paulo, para o app)
 A chave do abuse.ch vem do segredo ABUSE_CH_KEY e nunca é gravada nem impressa.
 """
 import csv
@@ -137,6 +137,41 @@ def anterior(caminho):
     return r
 
 
+NVIDIA = ("https://gfwsl.geforce.com/services_toolkit/services/com/nvidia/services/AjaxDriverService.php"
+          "?func=DriverManualLookup&psid=127&pfid=1022&osID=57&languageCode=1033&isWHQL=1&dch=1&sort1=0&numberOfResults=1")
+SDR = "https://api.steampowered.com/ISteamApps/GetSDRConfig/v1/?appid=730"
+
+
+def json_de(url):
+    import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": "catacarnica-listas"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode("utf-8", "replace"))
+
+
+def extras():
+    """Driver Game Ready mais novo (o mesmo serviço do site da NVIDIA) e relays da Valve em São Paulo (CS2).
+    Falha aqui nunca impede as listas de vírus: o campo só fica de fora."""
+    r = {}
+    try:
+        d = json_de(NVIDIA)["IDS"][0]["downloadInfo"]
+        versao = d.get("Version", "")
+        url = d.get("DetailsURL", "")
+        quando = dt.datetime.strptime(d.get("ReleaseDateTime", ""), "%a %b %d, %Y").strftime("%Y-%m-%d")
+        if versao.replace(".", "").isdigit() and url.startswith("https://www.nvidia.com/"):
+            r["nvidia"] = {"versao": versao, "data": quando, "url": url}
+    except Exception as e:  # noqa: BLE001 - serviço não oficial; qualquer mudança só tira o campo
+        print(f"driver NVIDIA: {e}", file=sys.stderr)
+    try:
+        pops = json_de(SDR)["pops"]
+        ips = sorted({x["ipv4"] for x in pops.get("gru", {}).get("relays", []) if x.get("ipv4")})
+        if ips:
+            r["saoPaulo"] = ips[:8]
+    except Exception as e:  # noqa: BLE001
+        print(f"servidores de São Paulo: {e}", file=sys.stderr)
+    return r
+
+
 def tentar(url_modelo, arquivo, destino, tentativas):
     try:
         return baixar(url_modelo, arquivo, destino, tentativas)
@@ -228,6 +263,7 @@ def main(saida, caminho_anterior=None):
         "mb": len(mb), "tf": len(tf), "servidores": len(servidores), "certificados": len(certs),
         "mbNovos": len(mb_novos), "tfNovos": len(tf_novos), "janelaNovosDias": JANELA_NOVOS.days,
     }
+    manifesto.update(extras())
     texto_serv = "".join(f"{k}\t{v}\n" for k, v in sorted(servidores.items()))
     texto_certs = "".join(f"{v}\n" for v in sorted(certs))
     texto_datas = "".join(f"{f},{h.hex()},{d}\n" for (f, h), d in sorted(datas.items()))
