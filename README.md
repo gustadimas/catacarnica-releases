@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🦅 CataCarniça
+<img src="assets/icone.png" alt="Ícone do CataCarniça: um urubu dourado com um osso no bico" width="128" height="128">
+
+# CataCarniça
 
 **Proteção, otimização para jogos e limpeza de disco para Windows — num app só, em português, sem complicação.**
 
