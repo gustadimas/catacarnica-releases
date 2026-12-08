@@ -6,10 +6,8 @@
 
 **Proteção, otimização para jogos e limpeza de disco para Windows — num app só, em português, sem complicação.**
 
-[![Última versão](https://img.shields.io/github/v/release/gustadimas/catacarnica-releases?label=vers%C3%A3o&color=0e6e73)](https://github.com/gustadimas/catacarnica-releases/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/gustadimas/catacarnica-releases/total?label=downloads&color=0e6e73)](https://github.com/gustadimas/catacarnica-releases/releases)
 ![Windows 10 e 11](https://img.shields.io/badge/Windows-10%20%7C%2011%20(64%20bits)-0078D4)
-![Gratuito](https://img.shields.io/badge/pre%C3%A7o-gr%C3%A1tis-2e6b30)
+![Gratuito](https://img.shields.io/badge/pre%C3%A7o-gr%C3%A1tis-2e6b30?style=flat)
 
 ### [⬇️ Baixar o CataCarniça](https://github.com/gustadimas/catacarnica-releases/releases/latest)
 
