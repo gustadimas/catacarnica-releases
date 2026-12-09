@@ -96,9 +96,9 @@ Fica bem perto. O app mede até onde cada jogo roda em São Paulo (servidores da
 </details>
 
 <details>
-<summary><b>É de graça mesmo?</b></summary>
+<summary><b>É de graça mesmo? Dá para ver o código?</b></summary>
 
-É. O código-fonte não é público, e este repositório tem só os instaladores.
+É, e o código também é aberto, com licença MIT: dá para ler tudo o que o app faz em [gustadimas/catacarnica](https://github.com/gustadimas/catacarnica). Este repositório tem os instaladores.
 </details>
 
 ## Créditos dos dados
