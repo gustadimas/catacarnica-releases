@@ -32,15 +32,18 @@ O antivírus é do próprio app. Ele compara cada arquivo com listas públicas d
 
 ### Otimizar para jogos
 
-- **Otimizar PC** confere a taxa do monitor, o plano de energia, o modo de jogo, o agendamento de GPU, se o cabo do monitor está na placa de vídeo, a velocidade da memória (XMP), o driver de vídeo e os programas pesados abertos. Tudo o que ele muda tem botão de desfazer.
+- **Otimizar PC** confere a taxa do monitor, o plano de energia, o modo de jogo, o agendamento de GPU, se o cabo do monitor está na placa de vídeo, a velocidade da memória (XMP), a aceleração do mouse, a economia de energia da placa de rede e os programas pesados abertos. Tudo o que ele muda tem botão de desfazer.
+- **Drivers:** avisa quando sai driver novo da NVIDIA, confere o driver de chipset AMD nos processadores Ryzen e mostra os drivers opcionais que o Windows Update oferece. Ele só avisa e abre o site oficial; quem instala é você.
+- **Teste do mouse** mostra quantas vezes por segundo o seu mouse manda a posição (para jogo de tiro, o ideal é 1000).
 - **Otimizar jogos** escolhe a placa de vídeo certa e ajusta o driver NVIDIA jogo por jogo, seja da Steam, Epic, Riot, EA, Ubisoft, Battle.net ou GOG.
 - **Sua conexão para jogos** mede o ping até o servidor de cada jogo (CS2, Valorant, Fortnite, Apex, Dota 2 e outros), a oscilação e a perda, e mostra se o problema está na sua casa ou na operadora.
 - **FPS antes e depois** guarda a média e o 1% low das suas partidas, assim você vê se a otimização ajudou de verdade.
-- **Modo partida** fecha programas pesados quando o jogo abre. Discord e chamadas continuam abertos.
+- **Modo partida:** quando o jogo abre, fecha os programas pesados, deixa a energia no máximo e segura o Windows Update. Quando o jogo fecha, tudo volta como estava. Discord e chamadas continuam abertos, e cada parte pode ser desligada.
+- **Pronto para jogar online** mostra se o PC tem o que o FACEIT, o Gamers Club e o Vanguard pedem (Windows 11, TPM 2.0, Secure Boot e outros) e, se faltar algo, o caminho na BIOS da marca da sua placa-mãe.
 
 ### Espaço em disco
 
-Ele mostra o que ocupa cada disco: jogos, programas, seus arquivos, Windows e temporários. Na limpeza entram temporários, restos do Windows Update e caches de navegador e de lançadores, e cada item explica o que é e o que acontece se você apagar. Também lista jogos e programas por tamanho e último uso, arquivos repetidos e arquivos esquecidos. Nada é apagado sem o seu clique.
+Ele mostra o que ocupa cada disco: jogos, programas, seus arquivos, Windows e temporários. Na limpeza entram temporários, restos do Windows Update e o cache dos navegadores, dos lançadores e de programas como Discord, Spotify, Teams e Slack (com o programa fechado). Cada item explica o que é e o que acontece se você apagar. Também lista jogos e programas por tamanho e último uso, arquivos repetidos e arquivos esquecidos. Nada é apagado sem o seu clique.
 
 ### E mais
 
@@ -48,7 +51,7 @@ A Ficha do PC mostra a temperatura da placa de vídeo e dos discos. O app se atu
 
 ## Antitrapaças ficam de fora
 
-O CataCarniça nunca fecha, analisa como vírus ou altera antitrapaças (FACEIT, Gamers Club, Vanguard, Easy Anti-Cheat, BattlEye, Javelin, Ricochet e outros). Também não desliga os recursos de segurança do Windows que eles exigem e não mexe nos arquivos nem nas configurações dos seus jogos.
+O CataCarniça nunca fecha, analisa como vírus ou altera antitrapaças (FACEIT, Gamers Club, Vanguard, Easy Anti-Cheat, BattlEye, Javelin, Ricochet e outros). Também não desliga os recursos de segurança do Windows que eles exigem e não mexe nos arquivos nem nas configurações dos seus jogos. O "Pronto para jogar online" só confere e explica: quem liga algo na BIOS é você.
 
 ## Como instalar
 
@@ -70,7 +73,7 @@ Para desinstalar, vá em Configurações do Windows › Aplicativos › CataCarn
 
 Tudo fica no seu PC. Não tem conta, telemetria nem servidor do app.
 
-Só três coisas passam pela internet: a consulta ao GitHub para saber se tem versão nova, o download da lista diária de vírus conhecidos e, para programas que o app não reconhece, o SHA-256 do arquivo (uma espécie de impressão digital) enviado ao VirusTotal. O arquivo em si nunca sai do seu PC, e o registro do app guarda os caminhos sem o seu nome de usuário.
+O que passa pela internet: a consulta ao GitHub para saber se tem versão nova, o download da lista diária de vírus conhecidos e, para programas que o app não reconhece, o SHA-256 do arquivo (uma espécie de impressão digital) enviado ao VirusTotal. A medição de ping só manda pacotes de teste aos servidores dos jogos, e a busca por drivers opcionais é feita pelo próprio Windows Update. O arquivo em si nunca sai do seu PC, e o registro do app guarda os caminhos sem o seu nome de usuário.
 
 ## Perguntas frequentes
 
